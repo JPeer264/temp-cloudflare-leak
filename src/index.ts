@@ -1,3 +1,4 @@
+import * as Sentry from "@sentry/cloudflare";
 /**
  * Welcome to Cloudflare Workers! This is your first worker.
  *
@@ -11,7 +12,15 @@
  * Learn more at https://developers.cloudflare.com/workers/
  */
 
-export default {
+export default Sentry.withSentry<Env>(env => ({
+    dsn: "https://0299849066e3bcf4626b214897b6c17f@o447951.ingest.us.sentry.io/4510555608449024",
+
+    // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
+    tracesSampleRate: 1,
+
+    // Enable logs to be sent to Sentry
+    enableLogs: true
+}), {
 	async fetch(request, env, ctx): Promise<Response> {
 		const url = new URL(request.url);
 		switch (url.pathname) {
@@ -23,4 +32,4 @@ export default {
 				return new Response('Not Found', { status: 404 });
 		}
 	},
-} satisfies ExportedHandler<Env>;
+} satisfies ExportedHandler<Env>);
