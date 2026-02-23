@@ -1,0 +1,37 @@
+config:
+  target: "http://localhost:8787"
+  phases:
+    - duration: 30
+      arrivalRate: 10
+      name: "Warm up"
+    - duration: 60
+      arrivalRate: 50
+      name: "Ramp up load"
+    - duration: 30
+      arrivalRate: 100
+      name: "Sustained load"
+
+scenarios:
+  - name: "Get message"
+    weight: 5
+    flow:
+      - get:
+          url: "/message"
+          expect:
+            - statusCode: 200
+
+  - name: "Get random UUID"
+    weight: 3
+    flow:
+      - get:
+          url: "/random"
+          expect:
+            - statusCode: 200
+
+  - name: "404 response"
+    weight: 2
+    flow:
+      - get:
+          url: "/nonexistent"
+          expect:
+            - statusCode: 404
