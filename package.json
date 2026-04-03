@@ -11,11 +11,6 @@
 		"load-test": "artillery run load-tests/load-test.yml",
 		"load-test:report": "artillery run --output report.json load-tests/load-test.yml && artillery report report.json"
 	},
-	"pnpm": {
-		"overrides": {
-			"@sentry/core": "file:.yalc/@sentry/core"
-		}
-	},
 	"devDependencies": {
 		"@cloudflare/vitest-pool-workers": "^0.12.4",
 		"@types/node": "^25.3.0",
@@ -25,7 +20,6 @@
 		"wrangler": "^4.67.0"
 	},
 	"dependencies": {
-		"@sentry/cloudflare": "file:.yalc/@sentry/cloudflare",
-		"@sentry/core": "file:.yalc/@sentry/core"
+		"@sentry/cloudflare": "10.39.0"
 	}
 }

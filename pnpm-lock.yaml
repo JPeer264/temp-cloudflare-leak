@@ -4,19 +4,13 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  '@sentry/core': file:.yalc/@sentry/core
-
 importers:
 
   .:
     dependencies:
       '@sentry/cloudflare':
-        specifier: file:.yalc/@sentry/cloudflare
-        version: file:.yalc/@sentry/cloudflare
-      '@sentry/core':
-        specifier: file:.yalc/@sentry/core
-        version: file:.yalc/@sentry/core
+        specifier: 10.39.0
+        version: 10.39.0
     devDependencies:
       '@cloudflare/vitest-pool-workers':
         specifier: ^0.12.4
@@ -1361,8 +1355,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@sentry/cloudflare@file:.yalc/@sentry/cloudflare':
-    resolution: {directory: .yalc/@sentry/cloudflare, type: directory}
+  '@sentry/cloudflare@10.39.0':
+    resolution: {integrity: sha512-x0DDNJJ1sDuHosFKURcn6I7eMQfJKNF317NclARgE6a+sg0Ty5OpaNMaQF9VlPVDB7JGXohADJ+88I1x0mB87g==}
     engines: {node: '>=18'}
     peerDependencies:
       '@cloudflare/workers-types': ^4.x
@@ -1370,8 +1364,8 @@ packages:
       '@cloudflare/workers-types':
         optional: true
 
-  '@sentry/core@file:.yalc/@sentry/core':
-    resolution: {directory: .yalc/@sentry/core, type: directory}
+  '@sentry/core@10.39.0':
+    resolution: {integrity: sha512-xCLip2mBwCdRrvXHtVEULX0NffUTYZZBhEUGht0WFL+GNdNQ7gmBOGOczhZlrf2hgFFtDO0fs1xiP9bqq5orEQ==}
     engines: {node: '>=18'}
 
   '@sideway/address@4.1.5':
@@ -5583,12 +5577,12 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.59.0':
     optional: true
 
-  '@sentry/cloudflare@file:.yalc/@sentry/cloudflare':
+  '@sentry/cloudflare@10.39.0':
     dependencies:
       '@opentelemetry/api': 1.9.0
-      '@sentry/core': file:.yalc/@sentry/core
+      '@sentry/core': 10.39.0
 
-  '@sentry/core@file:.yalc/@sentry/core': {}
+  '@sentry/core@10.39.0': {}
 
   '@sideway/address@4.1.5':
     dependencies:
